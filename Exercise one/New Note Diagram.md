@@ -1,0 +1,10 @@
+flowchart TD
+    A[User submits form] --> B[Browser sends POST<br/>to /new_note]
+    B --> C[Server processes note<br/>adds to array<br/>returns 302 redirect]
+    C --> D[Browser follows redirect<br/>GETs /notes]
+    D --> E[Server returns HTML]
+    E --> F[Browser fetches CSS]
+    F --> G[Browser fetches JavaScript]
+    G --> H[Browser executes JS<br/>GETs /data.json]
+    H --> I[Server returns JSON<br/>with new note]
+    I --> J[Browser renders notes]
